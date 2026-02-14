@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#FF6B9D">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>💝 A Special Valentine's Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Quicksand:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="container active" id="name-screen">
+        <div class="glass-card">
+            <div class="emoji-header">💕</div>
+            <h1 class="title-small">Hello Beautiful Soul! 👋</h1>
+            <p class="subtitle">Before we begin this magical journey, may I know your lovely name?</p>
+            
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Type your name here..." autocomplete="off">
+                <button class="btn-primary" onclick="submitName()">Continue ✨</button>
+            </div>
+            <p id="error-msg" class="error" style="display: none;">Oops! Please enter your beautiful name! 🥺</p>
+        </div>
+    </div>
+
+    <div class="container hidden" id="envelope-screen">
+        <div class="glass-card">
+            <div class="envelope-wrapper" onclick="openLetter()">
+                <div class="envelope">
+                    <div class="heart-seal">💝</div>
+                </div>
+                <p class="instruction">
+                    For the amazing <span class="user-name" id="displayNameEnvelope"></span><br>
+                    <span style="font-size: 0.95rem; opacity: 0.8;">✨ Tap to open your special surprise ✨</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hidden" id="question-screen">
+        <div class="glass-card">
+            <div id="dailyTheme" class="date-badge" style="display: none;"></div>
+
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6b3UyZ3J0eHM1MmF0Y3J0eHM1MmF0Y3J0eHM1MmF0YyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear" class="gif-bear">
+            </div>
+            
+            <div class="sender-name">From: Ramoo 💌</div>
+            <h1 class="user-name" id="displayNameQuestion"></h1>
+            <h2 class="title-main">Will You Be My Valentine? <span class="rose-text">🌹</span></h2>
+            <p class="subtitle">I promise to bring you chocolates, flowers, and endless smiles! 🍫✨</p>
+            
+            <div class="buttons-container">
+                <button class="btn yes-btn" onclick="celebrate()">YES! 💖</button>
+                <button class="btn no-btn" id="noBtn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hidden" id="success-screen">
+        <div class="glass-card">
+            <div class="success-emoji">🎉</div>
+            <h1 class="sender-name" style="font-size: 2.5rem;">Yay! You Said YES!</h1>
+            <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Happy Hug" class="gif-hug">
+            <p class="message">
+                Best decision ever! 💕<br>
+                Get ready for the most amazing Valentine's Day! 🌹<br>
+                See you on February 14th! ✨
+            </p>
+        </div>
+    </div>
+   <script src="script.js"></script>
+</body>
+</html>
